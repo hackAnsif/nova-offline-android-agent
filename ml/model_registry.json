@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "project": "ANDROGENT (NOVA Offline Android Agent)",
+  "updated": "2026-12-25",
+  "note": "No large model weights are committed to Git. Custom LoRA fine-tuning pipeline is ready in ml/finetuning/; fine-tuned status is strictly false until actually trained on GPU hardware.",
+  "models": [
+    {
+      "id": "qwen3-1.7b-q4km",
+      "role": "primary",
+      "source_repo": "Qwen/Qwen3-1.7B",
+      "license": "Apache-2.0",
+      "parameters": "1.7B",
+      "context_length": 32768,
+      "quantization": "Q4_K_M",
+      "approx_size_mb": 1120,
+      "min_ram_mb": 4096,
+      "languages": "119 languages incl. English and Malayalam",
+      "runtime": "llama.cpp (GGUF)",
+      "fine_tuned": false
+    },
+    {
+      "id": "qwen3-0.6b-q4km",
+      "role": "lightweight_fallback",
+      "source_repo": "Qwen/Qwen3-0.6B",
+      "license": "Apache-2.0",
+      "parameters": "0.6B",
+      "context_length": 32768,
+      "quantization": "Q4_K_M",
+      "approx_size_mb": 440,
+      "min_ram_mb": 2560,
+      "languages": "119 languages incl. English and Malayalam",
+      "runtime": "llama.cpp (GGUF)",
+      "fine_tuned": false
+    },
+    {
+      "id": "gemma4-e2b-it",
+      "role": "high_performance_multimodal",
+      "source_repo": "google/gemma-4-E2B-it",
+      "license": "Apache-2.0",
+      "parameters": "E2B (Effective 2B)",
+      "context_length": 131072,
+      "quantization": "Q4_K_M / LiteRT 4-bit",
+      "approx_size_mb": 1480,
+      "min_ram_mb": 6144,
+      "languages": "Multilingual (text, image, audio)",
+      "runtime": "llama.cpp / LiteRT-LM",
+      "fine_tuned": false
+    },
+    {
+      "id": "functiongemma-270m-it",
+      "role": "specialized_tool_calling_research",
+      "source_repo": "google/functiongemma-270m-it",
+      "license": "Gemma-License (non-Apache; review redistribution terms)",
+      "parameters": "270M",
+      "context_length": 32768,
+      "quantization": "INT4 / Q4_K_M",
+      "approx_size_mb": 220,
+      "min_ram_mb": 1536,
+      "languages": "Primarily English tool calling",
+      "runtime": "LiteRT / GGUF",
+      "fine_tuned": false
+    },
+    {
+      "id": "sherpa-onnx-asr-indic",
+      "role": "offline_speech_asr",
+      "source_repo": "k2-fsa/sherpa-onnx",
+      "license": "Apache-2.0",
+      "parameters": "Zipformer/Whisper/IndicConformer ONNX",
+      "quantization": "INT8",
+      "approx_size_mb": 90,
+      "min_ram_mb": 512,
+      "languages": "English, Malayalam (model-pack dependent)",
+      "runtime": "sherpa-onnx",
+      "fine_tuned": false
+    }
+  ]
+}
