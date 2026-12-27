@@ -15,16 +15,28 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - name: Ensure Android SDK 35 is installed
+        run: |
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
       - name: Verify offline-only manifest
         run: bash scripts/check_offline_manifest.sh
-      - name: Validate ML dataset
-        run: python3 ml/evaluation/evaluate_dataset.py
+      - name: Validate ML dataset and dry-run training script
+        run: |
+          python3 ml/evaluation/evaluate_dataset.py
+          python3 ml/finetuning/train_lora.py --dry-run
       - name: Run unit tests and assemble debug APK
-        run: gradle testDebugUnitTest assembleDebug
+        run: gradle testDebugUnitTest assembleDebug --no-daemon --console=plain
+      - name: Verify merged manifest has no INTERNET permission
+        run: |
+          if grep -E '<uses-permission[^>]*INTERNET' app/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml; then
+            echo "FAIL: INTERNET permission found in merged manifest!"
+            exit 1
+          fi
+          echo "PASS: Merged manifest contains zero INTERNET permission."
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:

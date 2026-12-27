@@ -28,15 +28,15 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.ModelTraining
 import androidx.compose.material.icons.filled.Security
-import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.AlertDialog
@@ -119,7 +119,7 @@ fun AndrogentRootApp(
 
     val navItems = listOf(
         Triple("home", "Home", Icons.Default.Home),
-        Triple("chat", "Agent", Icons.Default.Chat),
+        Triple("chat", "Agent", Icons.AutoMirrored.Filled.Chat),
         Triple("voice", "Voice", Icons.Default.Mic),
         Triple("models", "Models", Icons.Default.ModelTraining),
         Triple("settings", "More", Icons.Default.Settings)
@@ -172,7 +172,7 @@ fun AndrogentRootApp(
             composable("integrations") { IntegrationsScreen() }
             composable("tools") { ToolManagerScreen(container) }
             composable("memory") { MemoryScreen(container) }
-            composable("permissions") { PermissionsScreen(container) }
+            composable("permissions") { PermissionsScreen() }
             composable("diagnostics") { DiagnosticsScreen(container) }
             composable("settings") {
                 SettingsScreen(
@@ -387,7 +387,7 @@ private fun ConversationScreen(container: AndrogentAppContainer) {
                     }
                 }
             }) {
-                Icon(Icons.Default.Send, contentDescription = "Send", tint = NovaCyan)
+                Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "Send", tint = NovaCyan)
             }
         }
     }
@@ -604,7 +604,7 @@ private fun MemoryScreen(container: AndrogentAppContainer) {
 }
 
 @Composable
-private fun PermissionsScreen(container: AndrogentAppContainer) {
+private fun PermissionsScreen() {
     val context = LocalContext.current
     val perms = listOf(
         "android.permission.RECORD_AUDIO" to "Push-to-talk offline voice input",

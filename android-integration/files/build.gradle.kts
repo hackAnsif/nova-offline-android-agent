@@ -17,4 +17,5 @@ android {
 dependencies {
     api(project(":ai-engine:tool-registry"))
     api(libs.androidx.core.ktx)
+    testImplementation(libs.junit)
 }
